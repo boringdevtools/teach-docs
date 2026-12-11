@@ -1,0 +1,32 @@
+name: check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install magic
+        run: |
+          curl -fsSL https://magic.boringdevtools.com/install.sh | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Lint docs
+        run: |
+          fail=0
+          for f in docs/*.toml; do
+            out=$(magic teach lint "$f" 2>&1) || fail=1
+            [ -z "$out" ] || { echo "$f:"; echo "$out"; fail=1; }
+          done
+          exit $fail
+      - name: Index is current
+        run: |
+          magic teach index .
+          git diff --exit-code -- teach-index.toml || { echo "::error::run 'magic teach index .' and commit teach-index.toml"; exit 1; }
