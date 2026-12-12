@@ -28,9 +28,35 @@ magic teach kubectl
 Add another or a private marketplace with `magic teach marketplace add <owner/repo|git-url>`.
 `teach-index.toml` must stay at the repo root.
 
+### Private team values (overlays)
+
+Keep tenants, projects and contexts out of this repo. Put them in a private marketplace that
+ships only overlays for the docs here:
+
+```text
+acme/teach-private
+  overlays/auth0.toml   # [vars] incl. list vars, extra [[task]] / [[gotcha]]
+  teach-index.toml      # magic teach index .
+```
+
+```toml
+# overlays/auth0.toml
+[vars]
+tenant = "acme-prod.eu.auth0.com"
+tenants = [
+  { name = "prod", value = "acme-prod.eu.auth0.com", note = "read-only for agents" },
+  { name = "dev", value = "acme-dev.eu.auth0.com" },
+]
+client_secret = { env = "AUTH0_CLIENT_SECRET" }   # reference only, never a value
+```
+
+Each person runs `magic teach marketplace add acme/teach-private` and
+`magic teach install auth0@acme`; the doc keeps updating from here. Order: doc < marketplace
+overlay < user overlay < project overlay.
+
 ## Contributing
 
-1. Bootstrap with `magic teach new <tool> --from-help` (or `--from-openapi spec.json`), or copy a doc.
+1. Read `magic teach guide` (schema, caps, lint rules). Bootstrap with `magic teach new <tool> --from-help` (or `--from-openapi spec.json`), or copy a doc.
 2. Fill it in from the tool's official docs and real `--help`. Values that differ per user (tenant,
    project, context) are `[[var]]`s; secrets are `secret = true` vars and never have a value here.
 3. `magic teach lint docs/<tool>.toml` must print nothing.

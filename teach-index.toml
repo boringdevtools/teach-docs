@@ -7,8 +7,8 @@ name = "auth0"
 path = "docs/auth0.toml"
 kind = "cli"
 summary = "Auth0 tenant management CLI (apps, users, logs, APIs, roles, actions)"
-doc_version = 1
-sha256 = "c6dc2844bba247d75c09f3dbf9320ff9fc6dce1609458b7a161709e76d65dcb7"
+doc_version = 2
+sha256 = "56884d75d0158b36a58fda1543016f727ba1d9f8f760db54b14812f392965b45"
 
 [[doc]]
 name = "gcloud"

@@ -3,11 +3,15 @@ name = "auth0"
 kind = "cli"
 summary = "Auth0 tenant management CLI (apps, users, logs, APIs, roles, actions)"
 tool_version = ">=1.0"
-doc_version = 1
+doc_version = 2
 
 [[var]]
 name = "tenant"
 description = "tenant domain, e.g. acme.eu.auth0.com"
+[[var]]
+name = "tenants"
+kind = "list"
+description = "known tenants: name, domain, note (switch with auth0 tenants use <domain>)"
 [[var]]
 name = "client_id"
 description = "M2M application client id used for non-interactive login"
